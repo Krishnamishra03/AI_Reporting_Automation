@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body { font-family: Segoe UI, Arial, sans-serif; color: #202124; margin: 0; padding: 0; background: #f4f5f7; }
+    .wrap { max-width: 680px; margin: 0 auto; padding: 24px; }
+    .card { background: #ffffff; border-radius: 10px; padding: 28px; border: 1px solid #e6e8eb; }
+    h1 { font-size: 20px; margin: 0 0 4px; color: #1a1a2e; }
+    .meta { color: #6b7280; font-size: 13px; margin-bottom: 20px; }
+    h2 { font-size: 15px; text-transform: uppercase; letter-spacing: .04em; color: #3b5bdb; margin: 24px 0 8px; }
+    p { line-height: 1.6; font-size: 14px; }
+    ul { margin: 8px 0 0; padding-left: 20px; }
+    li { line-height: 1.6; font-size: 14px; margin-bottom: 6px; }
+    .footer { color: #9aa0a6; font-size: 12px; margin-top: 24px; text-align: center; }
+    .badge { display:inline-block; background:#eef2ff; color:#3b5bdb; font-size:12px; padding:3px 10px; border-radius:999px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1>{{ title or "Report Summary" }}</h1>
+      <div class="meta">
+        {% if report_date %}Report date: {{ report_date }} &nbsp;•&nbsp; {% endif %}
+        Source file: {{ source_file }}
+      </div>
+
+      {% if executive_overview %}
+      <h2>Executive Overview</h2>
+      <p>{{ executive_overview }}</p>
+      {% endif %}
+
+      {% if key_points %}
+      <h2>Key Points</h2>
+      <ul>{% for item in key_points %}<li>{{ item }}</li>{% endfor %}</ul>
+      {% endif %}
+
+      {% if financial_highlights %}
+      <h2>Financial Highlights</h2>
+      <ul>{% for item in financial_highlights %}<li>{{ item }}</li>{% endfor %}</ul>
+      {% endif %}
+
+      {% if risks %}
+      <h2>Risks</h2>
+      <ul>{% for item in risks %}<li>{{ item }}</li>{% endfor %}</ul>
+      {% endif %}
+
+      {% if recommendations %}
+      <h2>Recommendations</h2>
+      <ul>{% for item in recommendations %}<li>{{ item }}</li>{% endfor %}</ul>
+      {% endif %}
+
+      {% if not parsed %}
+      <h2>Summary</h2>
+      <p style="white-space: pre-wrap;">{{ raw_response }}</p>
+      {% endif %}
+
+      <div class="footer">
+        <span class="badge">Automated summary</span><br/>
+        Generated automatically from the attached report. Please verify against the source document.
+      </div>
+    </div>
+  </div>
+</body>
+</html>

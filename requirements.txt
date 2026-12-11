@@ -1,0 +1,24 @@
+# Core automation
+# 4.54+ needed: older Selenium Manager used the retired msedgedriver.azureedge.net CDN.
+selenium>=4.54.0
+
+# PDF reading / validation
+PyMuPDF==1.25.1
+
+# Database (SQLite now, SQL Server later via connection string)
+SQLAlchemy==2.0.36
+
+# Structured data validation
+pydantic==2.10.3
+
+# Config
+python-dotenv==1.0.1
+
+# HTML email templates
+Jinja2==3.1.4
+
+# Local web UI (manual PDF + prompt -> Copilot trigger)
+Flask==3.1.0
+
+# Optional: data processing / reporting
+pandas==2.2.3
